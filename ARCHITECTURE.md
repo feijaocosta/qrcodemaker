@@ -85,18 +85,18 @@ User Output
 <meta http-equiv="Content-Security-Policy" 
       content="default-src 'self'; 
                script-src 'self' https://cdn.jsdelivr.net; 
-               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;">
+               style-src 'self';">
 ```
 
 ### Input Validation
 1. URL format validation using native URL API
 2. Protocol whitelist (http/https only)
 3. Length restrictions (max 2048 chars)
-4. Special character sanitization
+4. Link shown as plain text, never as HTML
 
 ### XSS Prevention
 - No `innerHTML` usage with user input
-- URL sanitization before processing
+- URL validation before processing
 - CSP headers to prevent inline script injection
 
 ## CI/CD Pipeline

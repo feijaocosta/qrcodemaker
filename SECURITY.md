@@ -8,8 +8,8 @@ The application implements a strict Content Security Policy to prevent XSS attac
 ```
 default-src 'self';
 script-src 'self' https://cdn.jsdelivr.net;
-style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-font-src 'self' https://fonts.gstatic.com;
+style-src 'self';
+font-src 'self';
 img-src 'self' data:;
 connect-src 'self';
 ```
@@ -19,12 +19,14 @@ All user inputs are validated:
 - URL format validation using native URL API
 - Protocol whitelist: only `http://` and `https://` allowed
 - Length restriction: maximum 2048 characters
-- Sanitization of special characters
+- `<`, `>`, `'` and `"` are percent-encoded, never removed, so the destination does not change
+- Links with user info before the host (`https://bank.com@evil.com`) are rejected
+- The destination site is shown in the result
 
 ### 3. XSS Prevention
 - No use of `innerHTML` with user-provided data
 - All DOM manipulations use safe methods
-- Input sanitization before processing
+- Link validation before processing (only http and https)
 
 ### 4. Data Privacy
 - **No data collection**: No user data is sent to any server

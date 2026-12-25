@@ -15,7 +15,7 @@ export class URLValidator {
         if (!url || url.trim() === '') {
             return {
                 isValid: false,
-                error: 'URL não pode estar vazia'
+                error: 'Cole ou digite o link.'
             };
         }
 
@@ -23,7 +23,7 @@ export class URLValidator {
         if (url.length > 2048) {
             return {
                 isValid: false,
-                error: 'URL muito longa (máximo 2048 caracteres)'
+                error: 'O link passou de 2.048 caracteres. Use um link mais curto.'
             };
         }
 
@@ -35,7 +35,16 @@ export class URLValidator {
             if (!['http:', 'https:'].includes(urlObject.protocol)) {
                 return {
                     isValid: false,
-                    error: 'Protocolo não permitido. Use http:// ou https://'
+                    error: 'O link precisa começar com https:// ou http://'
+                };
+            }
+
+            // "https://banco.com.br@golpe.com" parece o banco, mas abre golpe.com
+            const beforePath = /^https?:[\\/]*([^/?#]*)/i.exec(url.trim())[1];
+            if (/[@\\]/.test(beforePath) || /^https?:\/\/[^/?#]*@/.test(urlObject.href)) {
+                return {
+                    isValid: false,
+                    error: 'Este link tem um @ antes do endereço do site, o que pode esconder o destino real. Use o endereço direto do site.'
                 };
             }
 
@@ -46,26 +55,29 @@ export class URLValidator {
         } catch (error) {
             return {
                 isValid: false,
-                error: 'URL inválida. Certifique-se de incluir http:// ou https://'
+                error: 'Confira o link. Ele precisa começar com https://, como em https://exemplo.com.br'
             };
         }
     }
 
     /**
-     * Sanitizes a URL string
+     * Prepares the link for the QR Code. Risky characters are encoded, never
+     * removed: removing them would change where the link goes.
      * @param {string} url - The URL to sanitize
      * @returns {string} - Sanitized URL
      */
     static sanitize(url) {
         if (!url) return '';
-        
-        // Trim whitespace
-        let sanitized = url.trim();
-        
-        // Remove any potentially dangerous characters
-        // This is a basic sanitization, mainly for display purposes
-        sanitized = sanitized.replace(/[<>'"]/g, '');
-        
-        return sanitized;
+
+        return url.trim().replace(/[<>'"]/g, (char) => '%' + char.charCodeAt(0).toString(16).toUpperCase());
+    }
+
+    /**
+     * Site that opens when someone reads the QR Code
+     * @param {string} url - A valid URL
+     * @returns {string} - Host, e.g. "exemplo.com.br"
+     */
+    static destination(url) {
+        return new URL(url).host;
     }
 }

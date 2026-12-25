@@ -26,7 +26,7 @@ class QRCodeMakerApp {
             // Show a user-friendly error in production
             setTimeout(() => {
                 if (typeof QRCode === 'undefined') {
-                    alert('Erro: Não foi possível carregar a biblioteca QRCode. Verifique sua conexão com a internet e tente recarregar a página.');
+                    this.ui.showAppError('Não conseguimos carregar o gerador. Confira a internet e abra a página de novo.');
                 }
             }, 2000);
         }
@@ -50,6 +50,11 @@ class QRCodeMakerApp {
         // Download button
         this.ui.downloadBtn.addEventListener('click', () => {
             this.handleDownload();
+        });
+
+        // Back to the form with the same link
+        this.ui.editBtn.addEventListener('click', () => {
+            this.ui.hideResult();
         });
 
         // New QR code button
@@ -89,14 +94,14 @@ class QRCodeMakerApp {
             this.ui.setCurrentCanvas(canvas);
 
             // Show result
-            this.ui.showResult();
+            this.ui.showResult(sanitizedURL, URLValidator.destination(sanitizedURL));
 
             // Re-enable form
             this.ui.enableForm();
 
         } catch (error) {
             console.error('Error in form submission:', error);
-            this.ui.showError(error.message || 'Erro ao gerar QR Code');
+            this.ui.showAppError(error.message);
             this.ui.enableForm();
         }
     }
@@ -105,17 +110,17 @@ class QRCodeMakerApp {
         try {
             const canvas = this.ui.getCurrentCanvas();
             if (!canvas) {
-                throw new Error('Nenhum QR Code disponível para download');
+                throw new Error('Crie um QR Code antes de baixar.');
             }
 
-            const { url } = this.ui.getFormValues();
             const timestamp = new Date().getTime();
             const filename = `qrcode-${timestamp}.png`;
 
             QRCodeGenerator.downloadQRCode(canvas, filename);
+            window.ka.recado('QR Code baixado');
         } catch (error) {
             console.error('Error downloading QR code:', error);
-            alert(error.message || 'Erro ao baixar QR Code');
+            this.ui.showAppError(error.message);
         }
     }
 }

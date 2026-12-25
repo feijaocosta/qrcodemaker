@@ -21,7 +21,7 @@ export class QRCodeService {
      */
     static getQRCodeOptions(url, size = 300) {
         if (!this.isQRCodeAvailable()) {
-            throw new Error('Biblioteca QRCode não carregada. Verifique sua conexão.');
+            throw new Error('O gerador não carregou. Confira a internet e abra a página de novo.');
         }
 
         // Validate size

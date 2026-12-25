@@ -15,7 +15,7 @@ export class URLValidator {
         if (!url || url.trim() === '') {
             return {
                 isValid: false,
-                error: 'URL não pode estar vazia'
+                error: 'Cole ou digite o link.'
             };
         }
 
@@ -23,7 +23,7 @@ export class URLValidator {
         if (url.length > 2048) {
             return {
                 isValid: false,
-                error: 'URL muito longa (máximo 2048 caracteres)'
+                error: 'O link passou de 2.048 caracteres. Use um link mais curto.'
             };
         }
 
@@ -35,7 +35,7 @@ export class URLValidator {
             if (!['http:', 'https:'].includes(urlObject.protocol)) {
                 return {
                     isValid: false,
-                    error: 'Protocolo não permitido. Use http:// ou https://'
+                    error: 'O link precisa começar com https:// ou http://'
                 };
             }
 
@@ -46,7 +46,7 @@ export class URLValidator {
         } catch (error) {
             return {
                 isValid: false,
-                error: 'URL inválida. Certifique-se de incluir http:// ou https://'
+                error: 'Confira o link. Ele precisa começar com https://, como em https://exemplo.com.br'
             };
         }
     }
@@ -57,15 +57,7 @@ export class URLValidator {
      * @returns {string} - Sanitized URL
      */
     static sanitize(url) {
-        if (!url) return '';
-        
-        // Trim whitespace
-        let sanitized = url.trim();
-        
-        // Remove any potentially dangerous characters
-        // This is a basic sanitization, mainly for display purposes
-        sanitized = sanitized.replace(/[<>'"]/g, '');
-        
-        return sanitized;
+        // Só tira os espaços das pontas: mudar qualquer outro caractere muda o destino.
+        return url ? url.trim() : '';
     }
 }

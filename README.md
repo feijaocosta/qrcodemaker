@@ -5,7 +5,7 @@ Sistema simples e seguro para geração de QR Codes para links.
 ## 🚀 Funcionalidades
 
 - ✅ Geração de QR Code para URLs
-- ✅ Validação e sanitização de entrada
+- ✅ Validação do link
 - ✅ Três tamanhos disponíveis (200x200, 300x300, 400x400)
 - ✅ Download de QR Code como PNG
 - ✅ Interface responsiva e moderna
@@ -15,7 +15,7 @@ Sistema simples e seguro para geração de QR Codes para links.
 
 - **Content Security Policy (CSP)**: Proteção contra XSS
 - **Validação de entrada**: Apenas URLs válidas (http/https)
-- **Sanitização**: Remoção de caracteres perigosos
+- **Sem alterar o link**: só os espaços das pontas são removidos
 - **Sem persistência**: Nenhum dado é armazenado
 
 ## 🏗️ Arquitetura
@@ -89,7 +89,7 @@ npx serve
 ## 📦 Dependências
 
 - **QRCode.js** (v1.5.3): Biblioteca para geração de QR Codes (bundled localmente em `vendor/`)
-- **Google Fonts - Inter**: Tipografia moderna
+- **[Kingdom Apps design](https://id.kingdomapps.net)**: cores, letras, ícones e componentes, copiados para `vendor/ka/`. As correções chegam sozinhas toda semana (`.github/workflows/design.yml`). Para buscar na hora, rode `npm run design`.
 
 ### Estrutura de Dependências
 
@@ -97,17 +97,16 @@ O projeto utiliza npm para gerenciar dependências de desenvolvimento, mas a bib
 
 ## 🎨 Design
 
-- Design responsivo (mobile-first)
-- Paleta de cores moderna (Indigo/Purple)
-- Animações suaves
-- Acessibilidade (ARIA labels)
+- Segue o design system do Kingdom Apps, grupo Criar
+- Claro ou escuro, conforme o aparelho
+- Em `styles/main.css` fica só o que é deste app
 
 ## 📝 Como Usar
 
 1. Digite uma URL válida (com http:// ou https://)
 2. Escolha o tamanho desejado
-3. Clique em "Gerar QR Code"
-4. Baixe o QR Code gerado ou gere um novo
+3. Toque em "Criar QR Code"
+4. Baixe a imagem, edite ou crie outro
 
 ## 🔒 Privacidade
 

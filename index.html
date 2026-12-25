@@ -3,80 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';">
-    <meta name="description" content="Gerador de QR Code simples e seguro - Kingdom Apps">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self';">
+    <meta name="description" content="Crie um QR Code para qualquer link, de graça e sem cadastro. Um app Kingdom Apps.">
+    <meta name="theme-color" content="#5E1B33">
     <title>QR Code Maker - Kingdom Apps</title>
+    <link rel="icon" href="./vendor/ka/icones/fundo/qrcode.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./vendor/ka/ka.css">
     <link rel="stylesheet" href="./styles/main.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2445285097738073"
      crossorigin="anonymous"></script>
 </head>
-<body>
-    <div class="container">
-        <header class="header">
-            <div class="branding">
-                <h1>QR Code Maker</h1>
-                <p class="subtitle">Kingdom Apps</p>
-            </div>
-        </header>
+<body class="ka" data-ka-app="qrcode" data-ka-tema="auto">
+    <header class="ka-topo">
+        <a class="ka-app" href="./">
+            <img src="./vendor/ka/icones/escuro/qrcode.svg" alt="">
+            <span><span class="ka-app-nome">QR Code Maker</span><span class="ka-app-casa">Kingdom Apps</span></span>
+        </a>
+    </header>
 
-        <main class="main-content">
-            <div class="card">
-                <h2>Gerar QR Code</h2>
-                <p class="description">Digite uma URL válida para gerar seu QR Code</p>
-                
-                <form id="qrForm" class="qr-form">
-                    <div class="form-group">
-                        <label for="urlInput">URL:</label>
-                        <input 
-                            type="url" 
-                            id="urlInput" 
-                            name="url" 
-                            placeholder="https://exemplo.com.br" 
-                            required
-                            aria-label="URL para gerar QR Code"
-                            autocomplete="off"
-                        >
-                        <span class="error-message" id="errorMessage" role="alert"></span>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="sizeSelect">Tamanho:</label>
-                        <select id="sizeSelect" name="size" aria-label="Tamanho do QR Code">
-                            <option value="200">Pequeno (200x200)</option>
-                            <option value="300" selected>Médio (300x300)</option>
-                            <option value="400">Grande (400x400)</option>
-                        </select>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Gerar QR Code</button>
-                </form>
-            </div>
+    <main class="pagina">
+        <div class="ka-aviso ka-aviso-erro" id="appError" role="alert" hidden>
+            <svg class="ka-i" aria-hidden="true"><use href="./vendor/ka/interface.svg#ka-erro" xlink:href="./vendor/ka/interface.svg#ka-erro"></use></svg>
+            <span></span>
+        </div>
 
-            <div id="resultContainer" class="result-container hidden">
-                <div class="card">
-                    <h3>Seu QR Code</h3>
-                    <div id="qrcodeDisplay" class="qrcode-display"></div>
-                    <div class="action-buttons">
-                        <button id="downloadBtn" class="btn btn-secondary">Baixar QR Code</button>
-                        <button id="newQrBtn" class="btn btn-outline">Gerar Novo</button>
-                    </div>
+        <section id="formCard">
+            <h1 class="ka-titulo ka-titulo-1">Crie um QR Code</h1>
+            <p class="ka-apoio">Cole um link e baixe a imagem pronta para imprimir ou compartilhar.</p>
+
+            <form id="qrForm" class="ka-cartao" novalidate>
+                <div class="ka-campo" id="urlField">
+                    <label class="ka-rotulo" for="urlInput">Link</label>
+                    <input class="ka-entrada" type="url" id="urlInput" name="url" placeholder="https://exemplo.com.br" required aria-describedby="errorMessage" autocomplete="off">
+                    <p class="ka-campo-ajuda" id="errorMessage" hidden></p>
+                </div>
+
+                <fieldset class="ka-grupo">
+                    <legend class="ka-rotulo">Tamanho da imagem</legend>
+                    <label class="ka-opcao"><input type="radio" name="size" value="200">Pequeno, 200 px</label>
+                    <label class="ka-opcao"><input type="radio" name="size" value="300" checked>Médio, 300 px</label>
+                    <label class="ka-opcao"><input type="radio" name="size" value="400">Grande, 400 px</label>
+                </fieldset>
+
+                <button type="submit" class="ka-botao ka-botao-largo">Criar QR Code</button>
+            </form>
+        </section>
+
+        <section id="resultContainer" hidden>
+            <h1 class="ka-titulo ka-titulo-1" id="resultTitle" tabindex="-1">Seu QR Code</h1>
+            <p class="ka-apoio link" id="resultLink"></p>
+
+            <div class="ka-cartao">
+                <div id="qrcodeDisplay" class="qrcode"></div>
+                <button type="button" id="downloadBtn" class="ka-botao ka-botao-largo">Baixar imagem</button>
+                <div class="ka-acoes outras">
+                    <button type="button" id="editBtn" class="ka-botao ka-botao-linha">Editar</button>
+                    <button type="button" id="newQrBtn" class="ka-botao ka-botao-texto">Criar outro</button>
                 </div>
             </div>
-        </main>
+        </section>
+    </main>
 
-        <footer class="footer">
-            <p>&copy; 2026 Kingdom Apps - QR Code Maker</p>
-            <p class="footer-note">Sistema seguro e sem armazenamento de dados</p>
-        </footer>
-    </div>
+    <footer class="rodape">
+        <p>O QR Code é criado no seu aparelho. O link não é enviado nem guardado.</p>
+        <p>© 2026 <a href="https://kingdomapps.net">Kingdom Apps</a></p>
+    </footer>
 
-    <!-- QR Code Library -->
     <script src="./vendor/qrcode.min.js"></script>
-    
-    <!-- Application Scripts -->
+    <script src="./vendor/ka/ka.js"></script>
     <script type="module" src="./js/app.js"></script>
 </body>
 </html>

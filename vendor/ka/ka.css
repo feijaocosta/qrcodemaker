@@ -1,0 +1,943 @@
+/* Kingdom Apps design v0.3.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
+@font-face{font-family:"Manrope";src:url(fontes/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(fontes/inter-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root {
+  --ka-indigo: #2B1E5C;
+  --ka-indigo-2: #4B3C8F;
+  --ka-ouro: #E8B04B;
+  --ka-ouro-2: #F3CD7E;
+  --ka-damasco: #FF9F6E;
+  --ka-noite: #16122B;
+  --ka-lavanda: #C9C3DB;
+  --ka-nevoa: #F5F3FA;
+  --ka-espaco-1: 4px;
+  --ka-espaco-2: 8px;
+  --ka-espaco-3: 12px;
+  --ka-espaco-4: 16px;
+  --ka-espaco-5: 24px;
+  --ka-espaco-6: 32px;
+  --ka-espaco-7: 48px;
+  --ka-espaco-8: 72px;
+  --ka-raio-p: 10px;
+  --ka-raio-m: 16px;
+  --ka-raio-g: 20px;
+  --ka-raio-pilula: 999px;
+  --ka-letra-display: 40px;
+  --ka-letra-titulo-1: 32px;
+  --ka-letra-titulo-2: 24px;
+  --ka-letra-titulo-3: 19px;
+  --ka-letra-texto: 16px;
+  --ka-letra-apoio: 14px;
+  --ka-sombra-1: 0 1px 3px rgba(22,18,43,.14);
+  --ka-sombra-2: 0 6px 18px -6px rgba(22,18,43,.24);
+  --ka-sombra-3: 0 20px 48px -12px rgba(22,18,43,.38);
+  --ka-tempo-rapido: 120ms;
+  --ka-tempo-medio: 200ms;
+  --ka-tempo-lento: 320ms;
+  --ka-fonte-titulo: "Manrope", system-ui, -apple-system, sans-serif;
+  --ka-fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #F5F3FA;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #2B1E5C;
+  --ka-topo: #2B1E5C;
+  --ka-acao: #4B3C8F;
+  --ka-acao-forte: #2B1E5C;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #C9C3DB;
+  --ka-suave-texto: #2B1E5C;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-grupo="ministerio"],
+[data-ka-app="semear"],
+[data-ka-app="rsvp"],
+[data-ka-app="selecta"],
+[data-ka-app="escriba"],
+[data-ka-app="atalaia"],
+[data-ka-app="sentinelas"] {
+  color-scheme: light;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #F5F3FA;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #2B1E5C;
+  --ka-topo: #2B1E5C;
+  --ka-acao: #4B3C8F;
+  --ka-acao-forte: #2B1E5C;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #C9C3DB;
+  --ka-suave-texto: #2B1E5C;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-grupo="leitura"],
+[data-ka-app="biblos"],
+[data-ka-app="ahavah"],
+[data-ka-app="bereia"] {
+  color-scheme: light;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #F0F7F3;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0E3F2F;
+  --ka-topo: #0E3F2F;
+  --ka-acao: #1D7554;
+  --ka-acao-forte: #0E3F2F;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B9D9CB;
+  --ka-suave-texto: #0E3F2F;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-grupo="negocios"],
+[data-ka-app="vitrine"],
+[data-ka-app="kerux"],
+[data-ka-app="cantina"],
+[data-ka-app="cardapio"] {
+  color-scheme: light;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #EFF6F9;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0A3A52;
+  --ka-topo: #0A3A52;
+  --ka-acao: #11698E;
+  --ka-acao-forte: #0A3A52;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B4D3E0;
+  --ka-suave-texto: #0A3A52;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-grupo="criar"],
+[data-ka-app="quadro"],
+[data-ka-app="qrcode"] {
+  color-scheme: light;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #FBF1F4;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #5E1B33;
+  --ka-topo: #5E1B33;
+  --ka-acao: #A8345C;
+  --ka-acao-forte: #5E1B33;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #E8C1CF;
+  --ka-suave-texto: #5E1B33;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="escuro"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="ministerio"],
+[data-ka-tema="escuro"] [data-ka-grupo="ministerio"],
+[data-ka-tema="escuro"][data-ka-app="semear"],
+[data-ka-tema="escuro"] [data-ka-app="semear"],
+[data-ka-tema="escuro"][data-ka-app="rsvp"],
+[data-ka-tema="escuro"] [data-ka-app="rsvp"],
+[data-ka-tema="escuro"][data-ka-app="selecta"],
+[data-ka-tema="escuro"] [data-ka-app="selecta"],
+[data-ka-tema="escuro"][data-ka-app="escriba"],
+[data-ka-tema="escuro"] [data-ka-app="escriba"],
+[data-ka-tema="escuro"][data-ka-app="atalaia"],
+[data-ka-tema="escuro"] [data-ka-app="atalaia"],
+[data-ka-tema="escuro"][data-ka-app="sentinelas"],
+[data-ka-tema="escuro"] [data-ka-app="sentinelas"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="leitura"],
+[data-ka-tema="escuro"] [data-ka-grupo="leitura"],
+[data-ka-tema="escuro"][data-ka-app="biblos"],
+[data-ka-tema="escuro"] [data-ka-app="biblos"],
+[data-ka-tema="escuro"][data-ka-app="ahavah"],
+[data-ka-tema="escuro"] [data-ka-app="ahavah"],
+[data-ka-tema="escuro"][data-ka-app="bereia"],
+[data-ka-tema="escuro"] [data-ka-app="bereia"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #0B1613;
+  --ka-cartao: #13231D;
+  --ka-linha: #274137;
+  --ka-borda: #7C9C8E;
+  --ka-texto: #EBF5F0;
+  --ka-texto-2: #A9C4B8;
+  --ka-titulo: #CDEBDD;
+  --ka-acao: #7FD0AC;
+  --ka-acao-forte: #A3E0C5;
+  --ka-acao-texto: #06261A;
+  --ka-suave: #1F4A39;
+  --ka-suave-texto: #CDEBDD;
+  --ka-campo: #0B1613;
+  --ka-neutro: #274137;
+  --ka-topo: #0E3F2F;
+  --ka-recado: #EBF5F0;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306261A' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9C4B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="negocios"],
+[data-ka-tema="escuro"] [data-ka-grupo="negocios"],
+[data-ka-tema="escuro"][data-ka-app="vitrine"],
+[data-ka-tema="escuro"] [data-ka-app="vitrine"],
+[data-ka-tema="escuro"][data-ka-app="kerux"],
+[data-ka-tema="escuro"] [data-ka-app="kerux"],
+[data-ka-tema="escuro"][data-ka-app="cantina"],
+[data-ka-tema="escuro"] [data-ka-app="cantina"],
+[data-ka-tema="escuro"][data-ka-app="cardapio"],
+[data-ka-tema="escuro"] [data-ka-app="cardapio"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #0A151C;
+  --ka-cartao: #11222D;
+  --ka-linha: #24404F;
+  --ka-borda: #7898A8;
+  --ka-texto: #E9F3F8;
+  --ka-texto-2: #A6C0CD;
+  --ka-titulo: #CBE6F3;
+  --ka-acao: #7CC6E8;
+  --ka-acao-forte: #A3D9F2;
+  --ka-acao-texto: #04222F;
+  --ka-suave: #174459;
+  --ka-suave-texto: #CBE6F3;
+  --ka-campo: #0A151C;
+  --ka-neutro: #24404F;
+  --ka-topo: #0A3A52;
+  --ka-recado: #E9F3F8;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304222F' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6C0CD' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="criar"],
+[data-ka-tema="escuro"] [data-ka-grupo="criar"],
+[data-ka-tema="escuro"][data-ka-app="quadro"],
+[data-ka-tema="escuro"] [data-ka-app="quadro"],
+[data-ka-tema="escuro"][data-ka-app="qrcode"],
+[data-ka-tema="escuro"] [data-ka-app="qrcode"] {
+  color-scheme: dark;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #1A0D13;
+  --ka-cartao: #291620;
+  --ka-linha: #4A2C39;
+  --ka-borda: #A98493;
+  --ka-texto: #F9EDF1;
+  --ka-texto-2: #D0B0BC;
+  --ka-titulo: #F7D3DF;
+  --ka-acao: #F0A0BC;
+  --ka-acao-forte: #F7BFD2;
+  --ka-acao-texto: #3A0A1C;
+  --ka-suave: #5A2438;
+  --ka-suave-texto: #F9D7E2;
+  --ka-campo: #1A0D13;
+  --ka-neutro: #4A2C39;
+  --ka-topo: #5E1B33;
+  --ka-recado: #F9EDF1;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A0A1C' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D0B0BC' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+@media (prefers-color-scheme: dark) {
+[data-ka-tema="auto"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="ministerio"],
+[data-ka-tema="auto"] [data-ka-grupo="ministerio"],
+[data-ka-tema="auto"][data-ka-app="semear"],
+[data-ka-tema="auto"] [data-ka-app="semear"],
+[data-ka-tema="auto"][data-ka-app="rsvp"],
+[data-ka-tema="auto"] [data-ka-app="rsvp"],
+[data-ka-tema="auto"][data-ka-app="selecta"],
+[data-ka-tema="auto"] [data-ka-app="selecta"],
+[data-ka-tema="auto"][data-ka-app="escriba"],
+[data-ka-tema="auto"] [data-ka-app="escriba"],
+[data-ka-tema="auto"][data-ka-app="atalaia"],
+[data-ka-tema="auto"] [data-ka-app="atalaia"],
+[data-ka-tema="auto"][data-ka-app="sentinelas"],
+[data-ka-tema="auto"] [data-ka-app="sentinelas"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="leitura"],
+[data-ka-tema="auto"] [data-ka-grupo="leitura"],
+[data-ka-tema="auto"][data-ka-app="biblos"],
+[data-ka-tema="auto"] [data-ka-app="biblos"],
+[data-ka-tema="auto"][data-ka-app="ahavah"],
+[data-ka-tema="auto"] [data-ka-app="ahavah"],
+[data-ka-tema="auto"][data-ka-app="bereia"],
+[data-ka-tema="auto"] [data-ka-app="bereia"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #0B1613;
+  --ka-cartao: #13231D;
+  --ka-linha: #274137;
+  --ka-borda: #7C9C8E;
+  --ka-texto: #EBF5F0;
+  --ka-texto-2: #A9C4B8;
+  --ka-titulo: #CDEBDD;
+  --ka-acao: #7FD0AC;
+  --ka-acao-forte: #A3E0C5;
+  --ka-acao-texto: #06261A;
+  --ka-suave: #1F4A39;
+  --ka-suave-texto: #CDEBDD;
+  --ka-campo: #0B1613;
+  --ka-neutro: #274137;
+  --ka-topo: #0E3F2F;
+  --ka-recado: #EBF5F0;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306261A' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9C4B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="negocios"],
+[data-ka-tema="auto"] [data-ka-grupo="negocios"],
+[data-ka-tema="auto"][data-ka-app="vitrine"],
+[data-ka-tema="auto"] [data-ka-app="vitrine"],
+[data-ka-tema="auto"][data-ka-app="kerux"],
+[data-ka-tema="auto"] [data-ka-app="kerux"],
+[data-ka-tema="auto"][data-ka-app="cantina"],
+[data-ka-tema="auto"] [data-ka-app="cantina"],
+[data-ka-tema="auto"][data-ka-app="cardapio"],
+[data-ka-tema="auto"] [data-ka-app="cardapio"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #0A151C;
+  --ka-cartao: #11222D;
+  --ka-linha: #24404F;
+  --ka-borda: #7898A8;
+  --ka-texto: #E9F3F8;
+  --ka-texto-2: #A6C0CD;
+  --ka-titulo: #CBE6F3;
+  --ka-acao: #7CC6E8;
+  --ka-acao-forte: #A3D9F2;
+  --ka-acao-texto: #04222F;
+  --ka-suave: #174459;
+  --ka-suave-texto: #CBE6F3;
+  --ka-campo: #0A151C;
+  --ka-neutro: #24404F;
+  --ka-topo: #0A3A52;
+  --ka-recado: #E9F3F8;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304222F' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6C0CD' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="criar"],
+[data-ka-tema="auto"] [data-ka-grupo="criar"],
+[data-ka-tema="auto"][data-ka-app="quadro"],
+[data-ka-tema="auto"] [data-ka-app="quadro"],
+[data-ka-tema="auto"][data-ka-app="qrcode"],
+[data-ka-tema="auto"] [data-ka-app="qrcode"] {
+  color-scheme: dark;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #1A0D13;
+  --ka-cartao: #291620;
+  --ka-linha: #4A2C39;
+  --ka-borda: #A98493;
+  --ka-texto: #F9EDF1;
+  --ka-texto-2: #D0B0BC;
+  --ka-titulo: #F7D3DF;
+  --ka-acao: #F0A0BC;
+  --ka-acao-forte: #F7BFD2;
+  --ka-acao-texto: #3A0A1C;
+  --ka-suave: #5A2438;
+  --ka-suave-texto: #F9D7E2;
+  --ka-campo: #1A0D13;
+  --ka-neutro: #4A2C39;
+  --ka-topo: #5E1B33;
+  --ka-recado: #F9EDF1;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A0A1C' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D0B0BC' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+}
+[data-ka-tema="claro"][data-ka-grupo="ministerio"],
+[data-ka-tema="claro"][data-ka-app="semear"],
+[data-ka-tema="claro"][data-ka-app="rsvp"],
+[data-ka-tema="claro"][data-ka-app="selecta"],
+[data-ka-tema="claro"][data-ka-app="escriba"],
+[data-ka-tema="claro"][data-ka-app="atalaia"],
+[data-ka-tema="claro"][data-ka-app="sentinelas"] {
+  color-scheme: light;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #F5F3FA;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #2B1E5C;
+  --ka-topo: #2B1E5C;
+  --ka-acao: #4B3C8F;
+  --ka-acao-forte: #2B1E5C;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #C9C3DB;
+  --ka-suave-texto: #2B1E5C;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="claro"][data-ka-grupo="leitura"],
+[data-ka-tema="claro"][data-ka-app="biblos"],
+[data-ka-tema="claro"][data-ka-app="ahavah"],
+[data-ka-tema="claro"][data-ka-app="bereia"] {
+  color-scheme: light;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #F0F7F3;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0E3F2F;
+  --ka-topo: #0E3F2F;
+  --ka-acao: #1D7554;
+  --ka-acao-forte: #0E3F2F;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B9D9CB;
+  --ka-suave-texto: #0E3F2F;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="claro"][data-ka-grupo="negocios"],
+[data-ka-tema="claro"][data-ka-app="vitrine"],
+[data-ka-tema="claro"][data-ka-app="kerux"],
+[data-ka-tema="claro"][data-ka-app="cantina"],
+[data-ka-tema="claro"][data-ka-app="cardapio"] {
+  color-scheme: light;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #EFF6F9;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0A3A52;
+  --ka-topo: #0A3A52;
+  --ka-acao: #11698E;
+  --ka-acao-forte: #0A3A52;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B4D3E0;
+  --ka-suave-texto: #0A3A52;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="claro"][data-ka-grupo="criar"],
+[data-ka-tema="claro"][data-ka-app="quadro"],
+[data-ka-tema="claro"][data-ka-app="qrcode"] {
+  color-scheme: light;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #FBF1F4;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #5E1B33;
+  --ka-topo: #5E1B33;
+  --ka-acao: #A8345C;
+  --ka-acao-forte: #5E1B33;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #E8C1CF;
+  --ka-suave-texto: #5E1B33;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+/* Componentes. Sem gap em flex, color-mix, :is ou inset: precisa abrir em iPhone antigo. */
+.ka{font-family:var(--ka-fonte-texto);font-size:16px;line-height:1.6;color:var(--ka-texto);background:var(--ka-pagina);-webkit-font-smoothing:antialiased}
+.ka *,.ka *::before,.ka *::after{box-sizing:border-box}
+.ka-titulo{font-family:var(--ka-fonte-titulo);font-weight:800;line-height:1.14;letter-spacing:-.02em;color:var(--ka-titulo);margin:0}
+.ka-titulo-1{font-size:32px}.ka-titulo-2{font-size:24px}.ka-titulo-3{font-size:19px}
+.ka-apoio{color:var(--ka-texto-2);margin:0}
+
+.ka-topo{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-height:64px;padding:12px 20px;background:var(--ka-topo);color:#fff}
+.ka-app{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;text-decoration:none;color:inherit}
+.ka-app img{width:44px;height:44px;margin-right:12px;display:block}
+.ka-app-nome{display:block;font-family:var(--ka-fonte-titulo);font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.02em}
+.ka-app-casa{display:block;font-size:13px;line-height:1.3;opacity:.85}
+
+.ka-botao{display:inline-block;min-height:48px;padding:13px 22px;border:2px solid transparent;border-radius:var(--ka-raio-pilula);font:700 16px/1.25 var(--ka-fonte-texto);text-align:center;text-decoration:none;cursor:pointer;background:var(--ka-acao);color:var(--ka-acao-texto)}
+.ka-botao:hover{background:var(--ka-acao-forte)}
+.ka-botao-ouro{background:var(--ka-ouro);color:var(--ka-noite)}
+.ka-botao-ouro:hover{background:var(--ka-ouro-2)}
+.ka-botao-linha{background:transparent;border-color:var(--ka-acao);color:var(--ka-acao)}
+.ka-botao-linha:hover{background:var(--ka-suave);color:var(--ka-suave-texto)}
+.ka-botao[disabled]{opacity:.5;cursor:not-allowed}
+.ka-botao:focus,.ka-entrada:focus{outline:3px solid var(--ka-ouro);outline-offset:2px}
+
+.ka-cartao{background:var(--ka-cartao);border:1px solid var(--ka-linha);border-radius:var(--ka-raio-g);padding:20px}
+.ka-etiqueta{display:inline-block;padding:4px 12px;margin:0 6px 6px 0;border-radius:var(--ka-raio-pilula);background:var(--ka-suave);color:var(--ka-suave-texto);font-size:14px;font-weight:600}
+.ka-rotulo{display:block;margin-bottom:6px;font-weight:600;font-size:15px}
+.ka-entrada{display:block;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--ka-borda);border-radius:var(--ka-raio-p);background:var(--ka-campo);color:var(--ka-texto);font:400 16px/1.4 var(--ka-fonte-texto)}
+.ka-aviso{padding:12px 16px;border-radius:var(--ka-raio-p);font-weight:500}
+.ka-aviso-sucesso{background:var(--ka-sucesso-fundo);color:var(--ka-sucesso)}
+.ka-aviso-alerta{background:var(--ka-alerta-fundo);color:var(--ka-alerta)}
+.ka-aviso-erro{background:var(--ka-erro-fundo);color:var(--ka-erro)}
+.ka [hidden]{display:none!important}
+.ka-display{font-size:40px}
+.ka-texto-apoio{font-size:14px;color:var(--ka-texto-2)}
+.ka-i{width:22px;height:22px;display:inline-block;vertical-align:-5px;-webkit-flex:none;flex:none}
+
+.ka-botao .ka-i{margin-right:8px}
+.ka-botao-texto{background:transparent;color:var(--ka-acao);padding-left:12px;padding-right:12px}
+.ka-botao-texto:hover{background:var(--ka-suave);color:var(--ka-suave-texto)}
+.ka-botao-perigo{background:var(--ka-perigo);color:#fff}
+.ka-botao-perigo:hover{background:var(--ka-perigo-forte)}
+.ka-botao-largo{display:block;width:100%}
+.ka-botao-icone{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:48px;height:48px;padding:0;border:0;border-radius:var(--ka-raio-pilula);background:transparent;color:inherit;cursor:pointer}
+.ka-botao-icone:hover{background:rgba(138,132,159,.22)}
+.ka-topo .ka-botao-icone{margin-left:auto}
+.ka-acoes{margin:-4px}
+.ka-acoes>*{margin:4px}
+.ka-girando::before{content:"";display:inline-block;width:16px;height:16px;margin-right:9px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ka-gira .8s linear infinite}
+@keyframes ka-gira{to{transform:rotate(360deg)}}
+
+.ka-campo{margin-bottom:20px}
+.ka-campo-ajuda{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ka-texto-2)}
+.ka-campo-erro .ka-entrada{border-color:var(--ka-erro);border-width:2px}
+.ka-campo-erro .ka-campo-ajuda{color:var(--ka-erro);font-weight:600}
+.ka-entrada::-webkit-input-placeholder{color:var(--ka-texto-2)}
+.ka-entrada::placeholder{color:var(--ka-texto-2);opacity:1}
+.ka-entrada[disabled]{background:var(--ka-neutro);color:var(--ka-texto-2)}
+textarea.ka-entrada{min-height:112px;resize:vertical}
+select.ka-entrada{-webkit-appearance:none;appearance:none;padding-right:44px;background:var(--ka-campo) var(--ka-seta) no-repeat right 12px center/22px}
+.ka-opcao{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;padding:10px 0;cursor:pointer}
+.ka-opcao input{-webkit-appearance:none;appearance:none;-webkit-flex:none;flex:none;width:24px;height:24px;margin:0 12px 0 0;border:2px solid var(--ka-borda);border-radius:6px;background:var(--ka-campo) center/18px no-repeat;cursor:pointer}
+.ka-opcao input[type=radio]{border-radius:50%}
+.ka-opcao input:checked{border-color:var(--ka-acao);background-color:var(--ka-acao);background-image:var(--ka-certo)}
+.ka-opcao input[type=radio]:checked{background-image:none;box-shadow:inset 0 0 0 4px var(--ka-campo)}
+.ka-opcao input[role=switch]{width:48px;height:28px;border-radius:14px;background:var(--ka-campo) radial-gradient(circle,var(--ka-borda) 0 9px,transparent 9.5px) 0 50%/24px 24px no-repeat}
+.ka-opcao input[role=switch]:checked{background:var(--ka-acao) radial-gradient(circle,var(--ka-acao-texto) 0 9px,transparent 9.5px) 100% 50%/24px 24px no-repeat}
+.ka-opcao input:focus{outline:3px solid var(--ka-ouro);outline-offset:2px}
+.ka-grupo{border:0;margin:0 0 20px;padding:0}
+
+a.ka-cartao{display:block;color:inherit;text-decoration:none;transition:box-shadow var(--ka-tempo-medio)}
+a.ka-cartao:hover{box-shadow:var(--ka-sombra-2)}
+.ka-cartao-forte{background:var(--ka-topo);border-color:var(--ka-topo);color:#fff}
+.ka-cartao-forte .ka-titulo,.ka-cartao-forte .ka-apoio{color:#fff}
+
+.ka-lista{list-style:none;margin:0;padding:0;background:var(--ka-cartao);border:1px solid var(--ka-linha);border-radius:var(--ka-raio-g);overflow:hidden}
+.ka-lista>li+li{border-top:1px solid var(--ka-linha)}
+.ka-item{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;min-height:64px;padding:12px 16px;color:inherit;text-decoration:none}
+a.ka-item:hover{background:var(--ka-pagina)}
+.ka-item>:first-child{margin-right:14px}
+.ka-item-texto{-webkit-flex:1;flex:1;min-width:0}
+.ka-item-texto strong{display:block;font-weight:600;line-height:1.35}
+.ka-item-texto span{display:block;font-size:14px;line-height:1.4;color:var(--ka-texto-2)}
+.ka-avatar{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ka-suave);color:var(--ka-suave-texto);font-weight:700;font-size:15px}
+
+.ka-filtro{display:inline-block;min-height:40px;padding:7px 16px;margin:0 8px 8px 0;border:1.5px solid var(--ka-borda);border-radius:var(--ka-raio-pilula);background:var(--ka-campo);color:var(--ka-texto);font:600 15px/1.5 var(--ka-fonte-texto);cursor:pointer}
+.ka-filtro[aria-pressed=true]{background:var(--ka-acao);border-color:var(--ka-acao);color:var(--ka-acao-texto)}
+.ka-selo{display:inline-block;padding:2px 10px;border-radius:6px;font-size:14px;font-weight:600;background:var(--ka-neutro);color:var(--ka-texto-2)}
+.ka-selo-sucesso{background:var(--ka-sucesso-fundo);color:var(--ka-sucesso)}
+.ka-selo-alerta{background:var(--ka-alerta-fundo);color:var(--ka-alerta)}
+.ka-selo-erro{background:var(--ka-erro-fundo);color:var(--ka-erro)}
+.ka-selo-ouro{background:var(--ka-ouro);color:var(--ka-noite)}
+.ka-aviso{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;line-height:1.45}
+.ka-aviso .ka-i{margin-right:10px}
+.ka-aviso-info{background:var(--ka-suave);color:var(--ka-suave-texto)}
+.ka-recado{position:fixed;left:16px;right:16px;bottom:24px;z-index:60;max-width:440px;margin:0 auto;padding:14px 18px;border-radius:var(--ka-raio-p);background:var(--ka-recado);color:var(--ka-recado-texto);font:500 16px/1.45 var(--ka-fonte-texto);box-shadow:var(--ka-sombra-3);visibility:hidden;opacity:0;transform:translateY(12px);transition:all var(--ka-tempo-medio)}
+.ka-recado-visivel{visibility:visible;opacity:1;transform:none}
+
+.ka-abas{display:-webkit-flex;display:flex;border-bottom:1px solid var(--ka-linha);overflow-x:auto}
+.ka-aba{min-height:48px;padding:12px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--ka-texto-2);font:600 16px/1.3 var(--ka-fonte-texto);white-space:nowrap;cursor:pointer}
+.ka-aba[aria-selected=true]{color:var(--ka-acao);border-bottom-color:var(--ka-acao)}
+.ka-rodape{display:-webkit-flex;display:flex;background:var(--ka-cartao);border-top:1px solid var(--ka-linha);padding-bottom:env(safe-area-inset-bottom)}
+.ka-rodape a{-webkit-flex:1;flex:1;padding:9px 4px;color:var(--ka-texto-2);font-size:13px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none}
+.ka-rodape .ka-i{display:block;margin:0 auto 2px}
+.ka-rodape a[aria-current=page]{color:var(--ka-acao);box-shadow:inset 0 3px var(--ka-acao)}
+
+.ka-janela{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;padding:20px;overflow:auto;background:rgba(22,18,43,.62)}
+.ka-janela-caixa{max-width:440px;margin:12vh auto 0;padding:24px;border-radius:var(--ka-raio-g);background:var(--ka-cartao);box-shadow:var(--ka-sombra-3)}
+.ka-tabela-rolagem{overflow-x:auto;background:var(--ka-cartao);border:1px solid var(--ka-linha);border-radius:var(--ka-raio-m)}
+.ka-tabela{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ka-tabela th,.ka-tabela td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ka-linha)}
+.ka-tabela tr:last-child td{border-bottom:0}
+.ka-tabela th{background:var(--ka-pagina);color:var(--ka-titulo);font-weight:700}
+.ka-numero{text-align:right!important;white-space:nowrap;font-feature-settings:"tnum"}
+.ka-progresso{height:10px;border-radius:5px;background:var(--ka-suave);overflow:hidden}
+.ka-progresso>span{display:block;height:100%;background:var(--ka-acao);transition:width var(--ka-tempo-lento)}
+.ka-osso{height:16px;margin-bottom:10px;border-radius:6px;background:var(--ka-neutro);animation:ka-pulsa 1.4s ease-in-out infinite alternate}
+@keyframes ka-pulsa{to{opacity:.45}}
+.ka-vazio{padding:32px 20px;text-align:center}
+.ka-vazio img{width:88px;height:88px;margin:0 auto 16px;display:block}
+.ka-vazio .ka-apoio{margin:8px auto 20px;max-width:34em}
+@media (prefers-reduced-motion:reduce){.ka *,.ka-recado{animation:none!important;transition:none!important}}
+.ka-so-claro{display:var(--ka-ver-claro)!important}
+.ka-so-escuro{display:var(--ka-ver-escuro)!important}

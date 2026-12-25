@@ -8,12 +8,17 @@ export class UIController {
     constructor() {
         this.form = document.getElementById('qrForm');
         this.urlInput = document.getElementById('urlInput');
-        this.sizeSelect = document.getElementById('sizeSelect');
+        this.urlField = document.getElementById('urlField');
+        this.formCard = document.getElementById('formCard');
+        this.appError = document.getElementById('appError');
         this.errorMessage = document.getElementById('errorMessage');
         this.resultContainer = document.getElementById('resultContainer');
         this.qrcodeDisplay = document.getElementById('qrcodeDisplay');
         this.downloadBtn = document.getElementById('downloadBtn');
+        this.editBtn = document.getElementById('editBtn');
         this.newQrBtn = document.getElementById('newQrBtn');
+        this.resultTitle = document.getElementById('resultTitle');
+        this.resultLink = document.getElementById('resultLink');
         this.currentCanvas = null;
     }
 
@@ -23,8 +28,19 @@ export class UIController {
      */
     showError(message) {
         this.errorMessage.textContent = message;
-        this.urlInput.classList.add('error');
+        this.errorMessage.hidden = false;
+        this.urlField.classList.add('ka-campo-erro');
         this.urlInput.setAttribute('aria-invalid', 'true');
+        this.urlInput.focus();
+    }
+
+    /**
+     * Display a problem that is not about the link field
+     * @param {string} message - Message to display
+     */
+    showAppError(message) {
+        this.appError.querySelector('span').textContent = message;
+        this.appError.hidden = false;
     }
 
     /**
@@ -32,7 +48,9 @@ export class UIController {
      */
     clearError() {
         this.errorMessage.textContent = '';
-        this.urlInput.classList.remove('error');
+        this.errorMessage.hidden = true;
+        this.appError.hidden = true;
+        this.urlField.classList.remove('ka-campo-erro');
         this.urlInput.removeAttribute('aria-invalid');
     }
 
@@ -43,23 +61,29 @@ export class UIController {
     getFormValues() {
         return {
             url: this.urlInput.value.trim(),
-            size: parseInt(this.sizeSelect.value, 10)
+            size: parseInt(this.form.querySelector('[name=size]:checked').value, 10)
         };
     }
 
     /**
-     * Show QR code result
+     * Show QR code result in place of the form
+     * @param {string} url - The link stored in the QR Code
      */
-    showResult() {
-        this.resultContainer.classList.remove('hidden');
-        this.resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showResult(url) {
+        this.resultLink.textContent = url;
+        this.formCard.hidden = true;
+        this.resultContainer.hidden = false;
+        window.scrollTo(0, 0);
+        this.resultTitle.focus();
     }
 
     /**
-     * Hide QR code result
+     * Go back to the form, keeping what was typed
      */
     hideResult() {
-        this.resultContainer.classList.add('hidden');
+        this.resultContainer.hidden = true;
+        this.formCard.hidden = false;
+        this.urlInput.focus();
     }
 
     /**
@@ -69,7 +93,6 @@ export class UIController {
         this.form.reset();
         this.clearError();
         this.hideResult();
-        this.urlInput.focus();
     }
 
     /**
@@ -102,7 +125,8 @@ export class UIController {
     disableForm() {
         const submitBtn = this.form.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Gerando...';
+        submitBtn.classList.add('ka-girando');
+        submitBtn.textContent = 'Criando';
     }
 
     /**
@@ -111,6 +135,7 @@ export class UIController {
     enableForm() {
         const submitBtn = this.form.querySelector('button[type="submit"]');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Gerar QR Code';
+        submitBtn.classList.remove('ka-girando');
+        submitBtn.textContent = 'Criar QR Code';
     }
 }

@@ -32,7 +32,7 @@ export class QRCodeGenerator {
             return canvas;
         } catch (error) {
             console.error('Error generating QR code:', error);
-            throw new Error('Erro ao gerar QR Code. Tente novamente.');
+            throw new Error('Não conseguimos criar o QR Code. Tente de novo ou use um link mais curto.');
         }
     }
 
@@ -50,7 +50,7 @@ export class QRCodeGenerator {
             link.click();
         } catch (error) {
             console.error('Error downloading QR code:', error);
-            throw new Error('Erro ao baixar QR Code. Tente novamente.');
+            throw new Error('Não conseguimos baixar. Toque e segure a imagem para salvar.');
         }
     }
 }

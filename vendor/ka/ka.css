@@ -1,4 +1,4 @@
-/* Kingdom Apps design v0.3.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
+/* Kingdom Apps design v0.3.1. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
 @font-face{font-family:"Manrope";src:url(fontes/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Inter";src:url(fontes/inter-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root {
@@ -886,6 +886,7 @@ select.ka-entrada{-webkit-appearance:none;appearance:none;padding-right:44px;bac
 .ka-opcao input[role=switch]:checked{background:var(--ka-acao) radial-gradient(circle,var(--ka-acao-texto) 0 9px,transparent 9.5px) 100% 50%/24px 24px no-repeat}
 .ka-opcao input:focus{outline:3px solid var(--ka-ouro);outline-offset:2px}
 .ka-grupo{border:0;margin:0 0 20px;padding:0}
+.ka-grupo legend{padding:0}
 
 a.ka-cartao{display:block;color:inherit;text-decoration:none;transition:box-shadow var(--ka-tempo-medio)}
 a.ka-cartao:hover{box-shadow:var(--ka-sombra-2)}

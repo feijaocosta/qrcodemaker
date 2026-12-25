@@ -6,7 +6,7 @@
   "scripts": {
     "build": "mkdir -p vendor && npx browserify -r qrcode -s QRCode | npx terser --compress --mangle > vendor/qrcode.min.js",
     "test": "node --test tests/*.test.mjs",
-    "design": "npm install --no-package-lock && node scripts/atualizar-design.mjs"
+    "design": "rm -rf node_modules/@kingdomapps node_modules/.package-lock.json && npm install --no-package-lock && node scripts/atualizar-design.mjs"
   },
   "repository": {
     "type": "git",

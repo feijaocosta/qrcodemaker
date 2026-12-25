@@ -41,7 +41,7 @@ export class URLValidator {
 
             // "https://banco.com.br@golpe.com" parece o banco, mas abre golpe.com
             const beforePath = /^https?:[\\/]*([^/?#]*)/i.exec(url.trim())[1];
-            if (urlObject.username || urlObject.password || /[@\\]/.test(beforePath)) {
+            if (/[@\\]/.test(beforePath) || /^https?:\/\/[^/?#]*@/.test(urlObject.href)) {
                 return {
                     isValid: false,
                     error: 'Este link tem um @ antes do endereço do site, o que pode esconder o destino real. Use o endereço direto do site.'

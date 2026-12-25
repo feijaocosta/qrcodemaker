@@ -19,7 +19,9 @@ All user inputs are validated:
 - URL format validation using native URL API
 - Protocol whitelist: only `http://` and `https://` allowed
 - Length restriction: maximum 2048 characters
-- Links keep every character: only surrounding spaces are removed
+- `<`, `>`, `'` and `"` are percent-encoded, never removed, so the destination does not change
+- Links with user info before the host (`https://bank.com@evil.com`) are rejected
+- The destination site is shown in the result
 
 ### 3. XSS Prevention
 - No use of `innerHTML` with user-provided data

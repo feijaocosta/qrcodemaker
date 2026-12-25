@@ -15,7 +15,8 @@ Sistema simples e seguro para geração de QR Codes para links.
 
 - **Content Security Policy (CSP)**: Proteção contra XSS
 - **Validação de entrada**: Apenas URLs válidas (http/https)
-- **Sem alterar o link**: só os espaços das pontas são removidos
+- **Link seguro**: caracteres perigosos são convertidos, sem mudar o destino, e links que disfarçam o endereço com `@` são recusados
+- **Destino visível**: o resultado mostra qual site o QR Code abre
 - **Sem persistência**: Nenhum dado é armazenado
 
 ## 🏗️ Arquitetura

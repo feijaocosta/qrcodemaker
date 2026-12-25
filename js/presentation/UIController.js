@@ -18,6 +18,7 @@ export class UIController {
         this.editBtn = document.getElementById('editBtn');
         this.newQrBtn = document.getElementById('newQrBtn');
         this.resultTitle = document.getElementById('resultTitle');
+        this.resultHost = document.getElementById('resultHost');
         this.resultLink = document.getElementById('resultLink');
         this.currentCanvas = null;
     }
@@ -68,8 +69,10 @@ export class UIController {
     /**
      * Show QR code result in place of the form
      * @param {string} url - The link stored in the QR Code
+     * @param {string} host - The site that opens when it is read
      */
-    showResult(url) {
+    showResult(url, host) {
+        this.resultHost.textContent = host;
         this.resultLink.textContent = url;
         this.formCard.hidden = true;
         this.resultContainer.hidden = false;

@@ -94,7 +94,7 @@ class QRCodeMakerApp {
             this.ui.setCurrentCanvas(canvas);
 
             // Show result
-            this.ui.showResult(sanitizedURL);
+            this.ui.showResult(sanitizedURL, URLValidator.destination(sanitizedURL));
 
             // Re-enable form
             this.ui.enableForm();

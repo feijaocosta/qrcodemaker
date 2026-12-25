@@ -19,5 +19,13 @@ test('os arquivos citados existem', () => {
 test('links', () => {
   assert.equal(URLValidator.validate('https://kingdomapps.net').isValid, true)
   for (const ruim of ['', 'exemplo', 'javascript:alert(1)']) assert.equal(URLValidator.validate(ruim).isValid, false)
-  assert.equal(URLValidator.sanitize(" https://exemplo.com.br/d'agua "), "https://exemplo.com.br/d'agua")
+})
+test('o link vai seguro e sem mudar de destino', () => {
+  assert.equal(URLValidator.sanitize(" https://exemplo.com.br/d'agua "), 'https://exemplo.com.br/d%27agua')
+  assert.equal(URLValidator.sanitize('https://a.com/?q=<b "x">'), 'https://a.com/?q=%3Cb %22x%22%3E')
+  assert.equal(URLValidator.destination('https://www.golpe.com/banco.com.br'), 'www.golpe.com')
+})
+test('recusa links que disfarçam o destino', () => {
+  for (const u of ['https://banco.com.br@golpe.com', 'https://banco.com.br:x@golpe.com/a', 'https://@golpe.com', 'https:banco.com.br@golpe.com', 'https://golpe.com\\@banco.com.br']) assert.equal(URLValidator.validate(u).isValid, false, u)
+  for (const u of ['https://www.youtube.com/@edificandosp', 'https://a.com/?email=x@y.com', 'https://a.com:8080/x#@y']) assert.equal(URLValidator.validate(u).isValid, true, u)
 })

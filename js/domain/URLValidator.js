@@ -39,6 +39,15 @@ export class URLValidator {
                 };
             }
 
+            // "https://banco.com.br@golpe.com" parece o banco, mas abre golpe.com
+            const beforePath = /^https?:[\\/]*([^/?#]*)/i.exec(url.trim())[1];
+            if (urlObject.username || urlObject.password || /[@\\]/.test(beforePath)) {
+                return {
+                    isValid: false,
+                    error: 'Este link tem um @ antes do endereço do site, o que pode esconder o destino real. Use o endereço direto do site.'
+                };
+            }
+
             return {
                 isValid: true,
                 error: null
@@ -52,12 +61,23 @@ export class URLValidator {
     }
 
     /**
-     * Sanitizes a URL string
+     * Prepares the link for the QR Code. Risky characters are encoded, never
+     * removed: removing them would change where the link goes.
      * @param {string} url - The URL to sanitize
      * @returns {string} - Sanitized URL
      */
     static sanitize(url) {
-        // Só tira os espaços das pontas: mudar qualquer outro caractere muda o destino.
-        return url ? url.trim() : '';
+        if (!url) return '';
+
+        return url.trim().replace(/[<>'"]/g, (char) => '%' + char.charCodeAt(0).toString(16).toUpperCase());
+    }
+
+    /**
+     * Site that opens when someone reads the QR Code
+     * @param {string} url - A valid URL
+     * @returns {string} - Host, e.g. "exemplo.com.br"
+     */
+    static destination(url) {
+        return new URL(url).host;
     }
 }

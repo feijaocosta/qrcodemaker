@@ -30,7 +30,16 @@ body {
     margin: var(--ka-espaco-2) 0 var(--ka-espaco-5);
 }
 
-.link {
+.destino {
+    margin: var(--ka-espaco-2) 0 0;
+    font-size: var(--ka-letra-titulo-3);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.pagina .link {
+    margin: var(--ka-espaco-1) 0 var(--ka-espaco-5);
     word-wrap: break-word;
     overflow-wrap: break-word;
 }

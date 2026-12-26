@@ -7,11 +7,11 @@ The application implements a strict Content Security Policy to prevent XSS attac
 
 ```
 default-src 'self';
-script-src 'self' https://cdn.jsdelivr.net;
+script-src 'self' https://kerux.kingdomapps.net;
 style-src 'self';
 font-src 'self';
-img-src 'self' data:;
-connect-src 'self';
+img-src 'self' data: https://kerux-cdn.kingdomapps.net;
+connect-src 'self' https://kerux.kingdomapps.net;
 ```
 
 ### 2. Input Validation
@@ -29,10 +29,10 @@ All user inputs are validated:
 - Link validation before processing (only http and https)
 
 ### 4. Data Privacy
-- **No data collection**: No user data is sent to any server
-- **No persistence**: Nothing is stored locally or remotely
-- **No tracking**: No analytics or tracking scripts
-- **Client-side only**: All processing happens in the browser
+- **The link stays on the device**: what the user types is never sent or stored
+- **Ads**: one banner from Kerux Ads (Kingdom Apps' own ad server). It receives the site, position, language and a random visitor code kept in `localStorage`, used only to limit repetition, and counts views and clicks anonymously
+- **No analytics and no cookies**
+- **Client-side only**: The QR Code is created in the browser
 
 ### 5. Dependency Security
 - External libraries loaded from trusted CDNs
@@ -60,9 +60,9 @@ If you discover a security vulnerability, please:
 - [x] Content Security Policy implemented
 - [x] Input validation for all user inputs
 - [x] XSS prevention measures
-- [x] No data persistence
+- [x] The link is never persisted
 - [x] HTTPS-only deployment on GitHub Pages
-- [x] No cookies or tracking
+- [x] No cookies or analytics
 - [x] Minimal external dependencies
 - [x] Regular security audits via CI/CD
 

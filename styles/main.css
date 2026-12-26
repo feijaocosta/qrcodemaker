@@ -65,6 +65,29 @@ body {
     text-align: center;
 }
 
+/* Anúncio (faixa 5:2): escondido até existir uma peça para mostrar. */
+.anuncio {
+    margin-top: var(--ka-espaco-6);
+}
+
+.anuncio[hidden] {
+    display: none;
+}
+
+.anuncio > div {
+    position: relative;
+    height: 0;
+    padding-top: 40%;
+    border-radius: var(--ka-raio-m);
+    overflow: hidden;
+}
+
+.anuncio > div > div {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+}
+
 .rodape {
     padding: var(--ka-espaco-5) 20px var(--ka-espaco-6);
     text-align: center;

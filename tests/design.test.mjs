@@ -30,10 +30,15 @@ test('recusa links que disfarçam o destino', () => {
   for (const u of ['https://www.youtube.com/@edificandosp', 'https://a.com/?email=x@y.com', 'https://a.com:8080/x#@y']) assert.equal(URLValidator.validate(u).isValid, true, u)
 })
 
-test('o anúncio não recebe o link digitado e só fala com o Kerux', () => {
+test('o anúncio não recebe o link digitado e a página só fala com o Kerux e o Analytics', () => {
   const anuncio = ler('js/infrastructure/anuncio.js')
   assert.doesNotMatch(anuncio.replace(/\/\*[\s\S]*?\*\//g, ''), /urlInput|resultLink|location/)
   const csp = html.match(/Content-Security-Policy" content="([^"]+)"/)[1]
   const externos = [...csp.matchAll(/https:\/\/[^\s;]+/g)].map(m => m[0])
-  assert.deepEqual([...new Set(externos)].sort(), ['https://kerux-cdn.kingdomapps.net', 'https://kerux.kingdomapps.net'])
+  assert.deepEqual([...new Set(externos)].sort(), ['https://*.analytics.google.com', 'https://*.google-analytics.com', 'https://kerux-cdn.kingdomapps.net', 'https://kerux.kingdomapps.net', 'https://www.googletagmanager.com'])
+})
+
+test('o Analytics nunca recebe o link digitado', () => {
+  const eventos = [...ler('js/app.js').matchAll(/this\.contar\(([^;]*)\);/g)].map(m => m[1])
+  assert.deepEqual(eventos, ["'qr_criado', { tamanho: size }", "'qr_baixado'"])
 })

@@ -7,11 +7,11 @@ The application implements a strict Content Security Policy to prevent XSS attac
 
 ```
 default-src 'self';
-script-src 'self' https://kerux.kingdomapps.net;
+script-src 'self' https://kerux.kingdomapps.net https://www.googletagmanager.com;
 style-src 'self';
 font-src 'self';
-img-src 'self' data: https://kerux-cdn.kingdomapps.net;
-connect-src 'self' https://kerux.kingdomapps.net;
+img-src 'self' data: https://kerux-cdn.kingdomapps.net https://www.googletagmanager.com https://*.google-analytics.com;
+connect-src 'self' https://kerux.kingdomapps.net https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com;
 ```
 
 ### 2. Input Validation
@@ -31,7 +31,7 @@ All user inputs are validated:
 ### 4. Data Privacy
 - **The link stays on the device**: what the user types is never sent or stored
 - **Ads**: one banner from Kerux Ads (Kingdom Apps' own ad server). It receives the site, position, language and a random visitor code kept in `localStorage`, used only to limit repetition, and counts views and clicks anonymously
-- **No analytics and no cookies**
+- **Google Analytics only after "Aceitar"**: visits, QR Codes created (size only) and downloads. Nothing from Google loads before that, and the link is never sent
 - **Client-side only**: The QR Code is created in the browser
 
 ### 5. Dependency Security
@@ -62,7 +62,7 @@ If you discover a security vulnerability, please:
 - [x] XSS prevention measures
 - [x] The link is never persisted
 - [x] HTTPS-only deployment on GitHub Pages
-- [x] No cookies or analytics
+- [x] Analytics cookies only with consent
 - [x] Minimal external dependencies
 - [x] Regular security audits via CI/CD
 

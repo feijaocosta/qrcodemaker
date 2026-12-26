@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kerux.kingdomapps.net; style-src 'self'; font-src 'self'; img-src 'self' data: https://kerux-cdn.kingdomapps.net; connect-src 'self' https://kerux.kingdomapps.net;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kerux.kingdomapps.net https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://kerux-cdn.kingdomapps.net https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://kerux.kingdomapps.net https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com;">
     <meta name="description" content="Cole um link e baixe o QR Code pronto para imprimir. Grátis, sem cadastro, e o link não sai do seu aparelho.">
     <meta name="theme-color" content="#5E1B33">
     <title>Criar QR Code grátis e sem cadastro | QR Code Maker</title>
@@ -79,12 +79,13 @@
 
     <footer class="rodape">
         <p>O QR Code é criado no seu aparelho. O link não é enviado nem guardado.</p>
-        <p><a href="https://kingdomapps.net/qrcode/">Dicas para imprimir</a> · <a href="https://kingdomapps.net/privacidade/">Privacidade</a></p>
+        <p><a href="https://kingdomapps.net/qrcode/">Dicas para imprimir</a> · <a href="https://kingdomapps.net/privacidade/">Privacidade</a> · <a href="#" role="button" data-ka-cookies>Cookies</a></p>
         <p>© 2026 <a href="https://kingdomapps.net/">Kingdom Apps</a></p>
     </footer>
 
     <script src="./vendor/qrcode.min.js"></script>
     <script src="./vendor/ka/ka.js"></script>
+    <script src="./vendor/ka/analytics.js" data-app="qrcode"></script>
     <script type="module" src="./js/app.js"></script>
     <script type="module" src="./js/infrastructure/anuncio.js"></script>
 </body>

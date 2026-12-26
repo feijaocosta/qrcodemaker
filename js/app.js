@@ -96,6 +96,9 @@ class QRCodeMakerApp {
             // Show result
             this.ui.showResult(sanitizedURL, URLValidator.destination(sanitizedURL));
 
+            // Only the size goes to Analytics, never the link
+            this.contar('qr_criado', { tamanho: size });
+
             // Re-enable form
             this.ui.enableForm();
 
@@ -104,6 +107,10 @@ class QRCodeMakerApp {
             this.ui.showAppError(error.message);
             this.ui.enableForm();
         }
+    }
+
+    contar(evento, dados) {
+        if (window.kaAnalytics) window.kaAnalytics.evento(evento, dados);
     }
 
     handleDownload() {
@@ -118,6 +125,7 @@ class QRCodeMakerApp {
 
             QRCodeGenerator.downloadQRCode(canvas, filename);
             window.ka.recado('QR Code baixado');
+            this.contar('qr_baixado');
         } catch (error) {
             console.error('Error downloading QR code:', error);
             this.ui.showAppError(error.message);
